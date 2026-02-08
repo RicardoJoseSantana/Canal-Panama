@@ -1,0 +1,5 @@
+{
+  "name": "Panel SCADA de Control de Esclusas",
+  "description": "Un panel HMI/SCADA industrial profesional para monitorear y controlar sistemas de esclusas con visualización en tiempo real y análisis de datos históricos.",
+  "requestFramePermissions": []
+}

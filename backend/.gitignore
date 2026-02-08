@@ -1,0 +1,12 @@
+# PlatformIO archivos temporales y de compilación
+.pio
+.vscode/
+*.pyc
+
+# Archivos de configuración de hardware específicos
+sdkconfig
+sdkconfig.old
+
+# Archivos de depuración y logs
+*.log
+.DS_Store

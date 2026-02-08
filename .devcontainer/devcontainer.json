@@ -1,0 +1,19 @@
+{
+    "name": "Entorno Esclusas IoT",
+    "dockerComposeFile": "../infra/docker-compose.yml",
+    "service": "backend",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-azuretools.vscode-docker",
+                "mtxr.sqltools",
+                "mtxr.sqltools-driver-mysql",
+                "vsciot-vscode.vscode-arduino"
+            ]
+        }
+    },
+    "forwardPorts": [3000, 5000, 1883, 3306],
+    "postCreateCommand": "pip install -r backend/requirements.txt && cd frontend && npm install"
+}

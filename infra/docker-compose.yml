@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # Base de Datos MySQL
+  db:
+    image: mysql:8.0
+    container_name: mysql_esclusas
+    restart: always
+    environment:
+      MYSQL_DATABASE: esp32_data_db
+      MYSQL_ROOT_PASSWORD: ${DB_PASS} # Toma la clave de tu .env
+    ports:
+      - "3306:3306"
+    volumes:
+      - ../database/init.sql:/docker-entrypoint-initdb.d/init.sql # Importación automática
+
+  # Broker MQTT Mosquitto
+  mqtt:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto_esclusas
+    restart: always
+    ports:
+      - "1883:1883" # Puerto para el ESP32
+      - "9001:9001" # Puerto para WebSockets (opcional)
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  backend:
+    build: ../backend
+    container_name: flask_esclusas
+    restart: always
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../backend/.env
+    depends_on:
+      - db
+      - mqtt

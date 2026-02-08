@@ -1,0 +1,40 @@
+# PlatformIO archivos temporales y de compilación
+.pio
+.vscode/
+*.pyc
+
+# Archivos de configuración de hardware específicos
+sdkconfig
+sdkconfig.old
+
+# Archivos de depuración y logs
+*.log
+.DS_Store
+
+# Archivos de variables de entorno
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Ignorar archivos compilados de React
+dist/
+static/assets/
+
+# Dependencias
+node_modules/
+
+# Producción / Compilados
+dist/
+dist-ssr/
+*.local
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
